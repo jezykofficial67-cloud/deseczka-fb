@@ -414,6 +414,40 @@
       text-align: left;
     }
 
+    /* TŁO PACZKOMATU INPOST W OKNIE ZAMÓWIENIA */
+    .order-modal-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #161616;
+      background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/InPost_parcel_locker_in_Warsaw.jpg/1280px-InPost_parcel_locker_in_Warsaw.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .order-modal-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.84);
+      z-index: 0;
+    }
+
+    .order-modal-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .shipping-note {
+      margin: 0 0 16px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: rgba(255, 205, 0, 0.14);
+      border: 1px solid rgba(255, 205, 0, 0.45);
+      color: #ffe46b;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
     .close-btn {
       position: absolute;
       top: 14px;
@@ -628,9 +662,12 @@
 
   <!-- MODAL INSTRUKCJI ZAKUPU PO KLIKNIĘCIU "KUP" -->
   <div class="modal-overlay" id="order-modal" onclick="closeModalOnBg(event, 'order-modal')">
-    <div class="modal-box">
+    <div class="modal-box order-modal-box">
       <button class="close-btn" onclick="closeModal('order-modal')">&times;</button>
       <h2 class="order-title">Jak złożyć zamówienie?</h2>
+      <p class="shipping-note">
+        <strong>Uwaga:</strong> do każdego zamówienia doliczam <strong>11,50 zł</strong> za wysyłkę wyłącznie paczkomatem <strong>InPost</strong>.
+      </p>
       <ol class="order-steps">
         <li>Kliknij przycisk poniżej, aby przejść na mój profil TikTok.</li>
         <li>Napisz w wiadomości prywatnej, co chcesz kupić.</li>
