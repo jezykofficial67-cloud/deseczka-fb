@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>deseczka fb | sklep</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      background-color: #111111;
+      color: #f5f5f5;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* DESKA Z TŁA NA CAŁĄ DŁUGOŚĆ Z PIONOWYMI SŁOJAMI */
+    .bg-wood-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+
+    .bg-wood-plank {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 140vmax;
+      height: 120vmax;
+      transform: translate(-50%, -50%) rotate(90deg);
+      background-image: url("deska-tlo.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.55;
+      filter: brightness(1.35) contrast(1.15);
+    }
+
+    .bg-wood-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(17, 17, 17, 0.08) 0%, rgba(17, 17, 17, 0.65) 100%);
+    }
+
+    body.store-expanded .bg-wood-layer {
+      opacity: 0.7;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* OSOBNA GÓRNA SEKCJA */
+    .top-hero-box {
+      background: rgba(23, 23, 23, 0.88);
+      border: 1px solid #2c2c2c;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .brand-title {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 0.9;
+      margin: 0 0 18px;
+      text-transform: lowercase;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      display: block;
+      font-size: 28px;
+      margin-top: 2px;
+      color: #d89b66;
+    }
+
+    /* PRZEWIJANY BANER */
+    .slider-wrapper {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2e2e2e;
+      background: #181818;
+    }
+
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide-fireworks {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 200, 70, 0.75) 0%, rgba(255, 110, 40, 0.35) 18%, transparent 45%),
+        radial-gradient(circle at 78% 28%, rgba(110, 190, 255, 0.8) 0%, rgba(70, 110, 255, 0.35) 20%, transparent 48%),
+        radial-gradient(circle at 52% 72%, rgba(255, 90, 150, 0.65) 0%, rgba(255, 180, 50, 0.25) 22%, transparent 50%),
+        url("https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?auto=format&fit=crop&w=1400&q=80");
+    }
+
+    .slide-fireworks::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .white-ribbon {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: #ffffff;
+      color: #111111;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      border-top: 3px solid #e5e5e5;
+      border-bottom: 3px solid #e5e5e5;
+    }
+
+    .white-ribbon h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .slide-promo {
+      background: linear-gradient(135deg, #1b1815 0%, #2b2118 50%, #141414 100%);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .promo-content {
+      max-width: 600px;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      background: #d89b66;
+      color: #111111;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .promo-content h2 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-arrow:hover {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .arrow-prev { left: 14px; }
+    .arrow-next { right: 14px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    /* PRZYCISK ZOBACZ WIĘCEJ POD GÓRNĄ SEKCJĄ */
+    .see-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .see-more-btn {
+      background: #ffffff;
+      color: #111111;
+      border: none;
+      padding: 13px 30px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .see-more-btn:hover {
+      background: #d89b66;
+      transform: translateY(-2px);
+    }
+
+    /* ROZWIJANA SEKCJA Z ZAKŁADKAMI */
+    .expandable-store {
+      display: none;
+      margin-top: 34px;
+    }
+
+    .expandable-store.visible {
+      display: block;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      background: #1c1c1c;
+      color: #b0b0b0;
+      border: 1px solid #2e2e2e;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #555555;
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* SIATKA PRODUKTÓW */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .slot-card {
+      background: rgba(26, 26, 26, 0.92);
+      border: 1px solid #2c2c2c;
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slot-card:hover {
+      transform: translateY(-4px);
+      border-color: #d89b66;
+    }
+
+    .slot-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #242424;
+      border: 1px dashed #3d3d3d;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #666666;
+      font-size: 13px;
+    }
+
+    .slot-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slot-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+
+    .slot-price {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #d89b66;
+    }
+
+    .buy-btn {
+      margin-top: auto;
+      width: 100%;
+      background: #d89b66;
+      color: #111111;
+      border: none;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .buy-btn:hover {
+      background: #e6ad7a;
+    }
+
+    /* MODALE (PODGLĄD PRODUKTU ORAZ INSTRUKCJA ZAKUPU) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #191919;
+      border: 1px solid #333333;
+      border-radius: 14px;
+      max-width: 450px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      text-align: left;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: #999999;
+      font-size: 26px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: #ffffff;
+    }
+
+    .modal-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #242424;
+      border: 1px dashed #3d3d3d;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #666666;
+      font-size: 14px;
+    }
+
+    .modal-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .modal-price {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: #d89b66;
+    }
+
+    .modal-desc {
+      min-height: 60px;
+      border-top: 1px solid #2c2c2c;
+      border-bottom: 1px solid #2c2c2c;
+      padding: 14px 0;
+      margin-bottom: 18px;
+      color: #dddddd;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .order-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .order-steps {
+      margin: 0 0 20px;
+      padding-left: 20px;
+      color: #dcdcdc;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .order-steps li {
+      margin-bottom: 8px;
+    }
+
+    .tiktok-link-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .tiktok-link-btn:hover {
+      background: #d89b66;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 13px;
+      color: #888888;
+    }
+
+    footer a {
+      color: #bbbbbb;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .slider-wrapper {
+        height: 290px;
+      }
+      .white-ribbon h2 {
+        font-size: 19px;
+      }
+      .promo-content h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DESKA Z TŁA NA CAŁĄ DŁUGOŚĆ Z PIONOWYMI SŁOJAMI -->
+  <div class="bg-wood-layer" aria-hidden="true">
+    <div class="bg-wood-plank"></div>
+    <div class="bg-wood-vignette"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- OSOBNA SEKCJA GŁÓWNA -->
+    <section class="top-hero-box">
+      <h1 class="brand-title">
+        deseczka
+        <span>fb</span>
+      </h1>
+
+      <div class="slider-wrapper">
+        <div class="slides-track" id="slides-track">
+          <div class="slide slide-fireworks">
+            <div class="white-ribbon">
+              <h2>WIELKIE OTWARCIE 1 STYCZNIA 2027</h2>
+            </div>
+          </div>
+
+          <div class="slide slide-promo">
+            <div class="promo-content">
+              <span class="promo-tag">oferta</span>
+              <h2>finger boardy już od 40zł</h2>
+            </div>
+          </div>
+        </div>
+
+        <button class="slider-arrow arrow-prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="slider-arrow arrow-next" onclick="moveSlide(1)">&#10095;</button>
+
+        <div class="slider-dots">
+          <button class="dot active" onclick="goToSlide(0)"></button>
+          <button class="dot" onclick="goToSlide(1)"></button>
+        </div>
+      </div>
+
+      <!-- PRZYCISK ZOBACZ WIĘCEJ POD SPODEM -->
+      <div class="see-more-wrap">
+        <button class="see-more-btn" id="see-more-btn" onclick="toggleMore()">zobacz więcej</button>
+      </div>
+    </section>
+
+    <!-- ROZWIJANE ZAKŁADKI PO KLIKNIĘCIU "ZOBACZ WIĘCEJ" -->
+    <div class="expandable-store" id="expandable-store">
+      <nav class="tabs">
+        <button class="tab-btn active" id="btn-blaty" onclick="openTab('blaty', this)">blaty</button>
+        <button class="tab-btn" id="btn-griptape" onclick="openTab('griptape', this)">grip tape</button>
+      </nav>
+
+      <!-- ZAKŁADKA: BLATY (5 MIEJSC) -->
+      <section id="blaty" class="tab-content active">
+        <div class="products-grid" id="blaty-grid"></div>
+      </section>
+
+      <!-- ZAKŁADKA: GRIP TAPE -->
+      <section id="griptape" class="tab-content">
+        <div class="products-grid" id="griptape-grid"></div>
+      </section>
+    </div>
+
+    <footer>
+      <a href="https://www.tiktok.com/@karkerkerkerkurukurkur" target="_blank" rel="noopener noreferrer">@DESECZKA.fb</a>
+    </footer>
+  </div>
+
+  <!-- MODAL PODGLĄDU PRODUKTU -->
+  <div class="modal-overlay" id="product-modal" onclick="closeModalOnBg(event, 'product-modal')">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('product-modal')">&times;</button>
+      <div class="modal-img-box" id="modal-img"></div>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <p class="modal-price" id="modal-price"></p>
+      <div class="modal-desc" id="modal-desc">opis</div>
+      <button class="buy-btn" id="modal-buy-btn">kup</button>
+    </div>
+  </div>
+
+  <!-- MODAL INSTRUKCJI ZAKUPU PO KLIKNIĘCIU "KUP" -->
+  <div class="modal-overlay" id="order-modal" onclick="closeModalOnBg(event, 'order-modal')">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('order-modal')">&times;</button>
+      <h2 class="order-title">Jak złożyć zamówienie?</h2>
+      <ol class="order-steps">
+        <li>Kliknij przycisk poniżej, aby przejść na mój profil TikTok.</li>
+        <li>Napisz w wiadomości prywatnej, co chcesz kupić.</li>
+        <li>Poczekaj na odpowiedź — najszybciej jak się da podam cenę oraz wyślę link do Tipply.</li>
+        <li>Wpłać w Tipply dokładnie podaną kwotę (1:1).</li>
+        <li>W tytule/temacie wpisz swój nick z wiadomości prywatnej oraz paczkomat InPost do wysyłki.</li>
+      </ol>
+      <a class="tiktok-link-btn" href="https://www.tiktok.com/@karkerkerkerkurukurkur" target="_blank" rel="noopener noreferrer">
+        Przejdź do TikToka (@DESECZKA.fb)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // --- KARUZELA ---
+    let currentSlide = 0;
+    const totalSlides = 2;
+    const track = document.getElementById("slides-track");
+    const dots = document.querySelectorAll(".dot");
+
+    function updateSlider() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+      });
+    }
+
+    function moveSlide(step) {
+      currentSlide = (currentSlide + step + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+    }
+
+    setInterval(() => {
+      moveSlide(1);
+    }, 5000);
+
+    // --- ZOBACZ WIĘCEJ ---
+    function toggleMore() {
+      const storeSection = document.getElementById("expandable-store");
+      const btn = document.getElementById("see-more-btn");
+      const isOpen = storeSection.classList.toggle("visible");
+
+      document.body.classList.toggle("store-expanded", isOpen);
+      btn.textContent = isOpen ? "ukryj" : "zobacz więcej";
+
+      if (isOpen) {
+        storeSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // --- PRODUKTY ---
+    const blatyItems = [
+      { name: "finger board 1", price: "0zł", image: "", description: "opis" },
+      { name: "finger board 1", price: "0zł", image: "", description: "opis" },
+      { name: "finger board 1", price: "0zł", image: "", description: "opis" },
+      { name: "finger board 1", price: "0zł", image: "", description: "opis" },
+      { name: "finger board 1", price: "0zł", image: "", description: "opis" }
+    ];
+
+    const gripTapeItems = [
+      {
+        name: "1 grip tape",
+        price: "5zł",
+        image: "grip-tape.avif",
+        description: "1 sztuka piankowego grip tape zapewnia idealną przyczepność podczas wykonywania waszych ulubionych sztuczek.\n\nŚwietny wybór na start lub do szybkiego odświeżenia setupu — łap i kręć!"
+      },
+      {
+        name: "5 grip tape",
+        price: "20zł",
+        image: "grip-tape.avif",
+        description: "5 sztuk piankowego grip tape zapewnia idealną przyczepność podczas wykonywania waszych ulubionych sztuczek.\n\nZapas na dłużej w lepszej cenie — zero stresu, gdy grip się zużyje."
+      },
+      {
+        name: "10 grip tape",
+        price: "30zł",
+        image: "grip-tape.avif",
+        description: "10 sztuk piankowego grip tape zapewnia idealną przyczepność podczas wykonywania waszych ulubionych sztuczek.\n\nNajbardziej opłacana paczka dla osób, które sporo jeżdżą i lubią mieć świeży grip pod ręką."
+      }
+    ];
+
+    function renderGrid(items, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "slot-card";
+        card.onclick = () => openProductModal(item);
+
+        const imgHtml = item.image
+          ? `<img src="${item.image}" alt="${item.name}">`
+          : `<span>miejsce na zdjęcie</span>`;
+
+        card.innerHTML = `
+          <div class="slot-img-box">${imgHtml}</div>
+          <div class="slot-name">${item.name}</div>
+          <div class="slot-price">${item.price}</div>
+          <button type="button" class="buy-btn">kup</button>
+        `;
+
+        const buyBtn = card.querySelector(".buy-btn");
+        buyBtn.onclick = (event) => {
+          event.stopPropagation();
+          openOrderModal();
+        };
+
+        container.appendChild(card);
+      });
+    }
+
+    renderGrid(blatyItems, "blaty-grid");
+    renderGrid(gripTapeItems, "griptape-grid");
+
+    function openProductModal(item) {
+      const modalImg = document.getElementById("modal-img");
+      modalImg.innerHTML = item.image
+        ? `<img src="${item.image}" alt="${item.name}">`
+        : `<span>miejsce na zdjęcie</span>`;
+
+      document.getElementById("modal-name").textContent = item.name;
+      document.getElementById("modal-price").textContent = item.price;
+      document.getElementById("modal-desc").textContent = item.description;
+
+      document.getElementById("modal-buy-btn").onclick = () => {
+        closeModal("product-modal");
+        openOrderModal();
+      };
+
+      document.getElementById("product-modal").classList.add("open");
+    }
+
+    function openOrderModal() {
+      document.getElementById("order-modal").classList.add("open");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+    }
+
+    function closeModalOnBg(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
