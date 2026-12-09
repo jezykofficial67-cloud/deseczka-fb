@@ -237,6 +237,62 @@
       transform: scale(1.2);
     }
 
+    /* NOWA TABLICA INFORMACYJNA Z PACZKOMATEM INPOST */
+    .info-board {
+      margin-top: 22px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #353535;
+      background-color: #161616;
+      background-image: url("paczkomat-inpost.jpg");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .info-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(14, 14, 14, 0.92) 0%, rgba(14, 14, 14, 0.78) 65%, rgba(14, 14, 14, 0.65) 100%);
+      z-index: 0;
+    }
+
+    .info-board-inner {
+      position: relative;
+      z-index: 1;
+      padding: 22px 24px;
+      text-align: left;
+    }
+
+    .info-board-badge {
+      display: inline-block;
+      background: #ffcc00;
+      color: #111111;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .info-board-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .info-board-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #ffe875;
+    }
+
     /* PRZYCISK ZOBACZ WIĘCEJ POD GÓRNĄ SEKCJĄ */
     .see-more-wrap {
       display: flex;
@@ -419,7 +475,7 @@
       position: relative;
       overflow: hidden;
       background-color: #161616;
-      background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/InPost_parcel_locker_in_Warsaw.jpg/1280px-InPost_parcel_locker_in_Warsaw.jpg");
+      background-image: url("paczkomat-inpost.jpg");
       background-size: cover;
       background-position: center;
     }
@@ -428,7 +484,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(15, 15, 15, 0.84);
+      background: rgba(15, 15, 15, 0.85);
       z-index: 0;
     }
 
@@ -618,6 +674,17 @@
           <button class="dot" onclick="goToSlide(1)"></button>
         </div>
       </div>
+
+      <!-- NOWA TABLICA INFORMACYJNA Z PACZKOMATEM -->
+      <aside class="info-board" aria-label="Informacja o wysyłce">
+        <div class="info-board-inner">
+          <span class="info-board-badge">Tablica informacyjna</span>
+          <h2 class="info-board-title">Wysyłka paczkomatem InPost</h2>
+          <p class="info-board-text">
+            <strong>Uwaga:</strong> do każdego zamówienia doliczam <strong>11,50 zł</strong> za wysyłkę wyłącznie paczkomatem <strong>InPost</strong>.
+          </p>
+        </div>
+      </aside>
 
       <!-- PRZYCISK ZOBACZ WIĘCEJ POD SPODEM -->
       <div class="see-more-wrap">
